@@ -15,6 +15,10 @@ b,strong{font-weight:600}
 img{display:block;max-width:100%;height:auto}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:#fff;z-index:9}
 
+/* leespagina's en de openingspagina: heel licht blauw; kijkpagina's: wit */
+body.lees{background:#eff5f9;--line:#d9e4ec;--soft:#afbfca;--mid:#5f6b74}
+html:has(.lees){background:#eff5f9}
+
 /* kop */
 .kop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;padding:18px 32px;border-bottom:1px solid var(--line)}
 .merk{font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;white-space:nowrap;padding:8px 0}
@@ -30,6 +34,15 @@ main{max-width:1040px;margin:0 auto;padding:88px 32px 120px}
 .pad i{font-style:normal;color:var(--soft);margin:0 6px}
 h1{font-size:clamp(40px,7.5vw,72px);font-weight:300;letter-spacing:-.04em;line-height:1.02;margin:0;overflow-wrap:break-word;hyphens:auto}
 .sym{height:112px;width:auto}
+/* lezen en kijken, rechtsboven */
+.titel.met{grid-template-columns:auto minmax(0,1fr) 340px;gap:32px;align-items:start}
+.titel.met .sym,.titel.met .syms{order:-1}
+
+.menu h2{font-family:var(--mono);font-size:12.5px;font-weight:400;letter-spacing:0;color:var(--mid);margin:0 0 6px}
+.menu ul{list-style:none;padding:0;margin:0}.menu ul+h2{margin-top:20px}
+.menu li{margin:0;border-top:1px solid var(--line)}
+.menu a{display:block;padding:7px 0;font-size:16px;line-height:1.4;text-decoration:none}
+.menu a:hover{text-decoration:underline}.menu a[aria-current]{font-weight:600}
 .syms{display:flex;gap:18px;align-items:flex-end}.syms img{height:64px;width:auto}
 h2{font-size:28px;font-weight:300;letter-spacing:-.025em;line-height:1.2;margin:0 0 20px}
 h3{font-size:18px;font-weight:500;letter-spacing:-.01em;line-height:1.35;margin:0 0 10px}
@@ -64,6 +77,8 @@ figcaption{font-size:13px;line-height:1.45;color:var(--mid);margin-top:8px;overf
 .lijst b{display:block;font-weight:400;font-size:18px}
 .lijst small{display:block;font-size:14px;color:var(--mid);line-height:1.5}
 .lijst a::after{content:"→";position:absolute;right:4px;top:18px;color:var(--soft);transition:transform .15s,color .15s}
+.lijst i{position:absolute;right:32px;top:20px;font:12.5px/1.8 var(--mono);color:var(--mid)}
+.lijst a:has(i){padding-right:110px}.verder .lijst a:has(i){padding-right:110px}.verder .lijst i{top:14px}
 .lijst a:hover::after{color:var(--ink);transform:translateX(3px)}
 .verder{margin-top:56px}.verder .lijst{margin:0}
 .verder h2{font-size:14px;font-weight:400;letter-spacing:0;color:var(--mid);margin-bottom:14px}
@@ -105,10 +120,10 @@ figcaption{font-size:13px;line-height:1.45;color:var(--mid);margin-top:8px;overf
 
 @media(max-width:860px){
 main{padding:56px 22px 88px}.kop{padding:12px 22px}.kop nav{gap:0 20px}.voet{padding:24px 22px}
-.titel{margin-bottom:48px;gap:20px}.sub{margin:-12px 0 48px;gap:0 22px}.sym{height:84px}
+.titel{margin-bottom:48px;gap:20px}.titel.met{grid-template-columns:auto minmax(0,1fr)}.titel.met .menu{grid-column:1/-1;margin-top:12px}.sub{margin:-12px 0 48px;gap:0 22px}.sym{height:84px}
 .rij:has(.beeld){grid-template-columns:minmax(0,1fr);gap:28px}.beeld{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
 .standen{grid-template-columns:1fr 1fr;gap:40px 20px}.boom{grid-template-columns:1fr 1fr}
 .gb,.gi,.gc{padding-left:18px;padding-right:18px}}
 @media(max-width:480px){.boom{grid-template-columns:1fr}.syms{display:none}.merk{letter-spacing:.12em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{.kop,.sub,.verder,.voet,.lijst{display:none}main{padding:0;max-width:none}body{font-size:11pt}.rij{break-inside:avoid;padding-bottom:24pt}}
+@media print{body.lees{background:none}.menu,.kop,.sub,.verder,.voet,.lijst{display:none}main{padding:0;max-width:none}body{font-size:11pt}.rij{break-inside:avoid;padding-bottom:24pt}}
